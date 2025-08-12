@@ -1,0 +1,40 @@
+// Smart Zoho Cliq Bot Webhook Handler: Supports JSON and urlencoded
+
+response = Map();
+
+// Try to parse as JSON first
+try 
+{
+    data = body.toMap();
+}
+catch (e)
+{
+    data = params;
+}
+
+// Extract PRTG parameters safely
+device = ifnull(data.get("device"),"Unknown Device");
+sensor = ifnull(data.get("senseor"),"Unknown Sensor"); // Note: 'senseor' from URL parameters
+status = ifnull(data.get("status"),"No Status");
+message = ifnull(data.get("message"),"No Message");
+datetime = ifnull(data.get("datetime"),zoho.currenttime.toString("yyyy-MM-dd HH:mm:ss"));
+lastvalue = ifnull(data.get("lastvalue"),"N/A");
+
+// Construct clean alert message
+msg = "🔴 *NocTech*\n\n";
+msg = msg + "📡 *Device:* " + device + "\n";
+msg = msg + "🎯 *Sensor:* " + sensor + "\n";
+msg = msg + "📊 *Last Value:* " + lastvalue + "\n";
+msg = msg + "📈 *Status:* " + status + "\n";
+msg = msg + "📝 *Message:* " + message + "\n";
+msg = msg + "🕒 *Time:* " + datetime;
+
+// Send to channel in Zoho Cliq
+// NOTE: Change "netnegara" to your own channel name
+info "Message to send: " + msg;
+post_response = zoho.cliq.postToChannel("netnegara",msg);
+info "Post Response: " + post_response.toString();
+
+// Final response to Cliq
+response.put("text",msg);
+return response;

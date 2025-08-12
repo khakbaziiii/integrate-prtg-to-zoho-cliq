@@ -1,0 +1,14 @@
+name: Markdown Lint
+
+on:
+  push:
+    paths:
+      - '**/*.md'
+
+jobs:
+  markdown-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Run markdownlint
+        uses: mikepenz/markdownlint-action@v1
