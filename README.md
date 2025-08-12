@@ -14,14 +14,13 @@ Flow:
 ### 1. Create a Bot in Zoho Cliq
 1. Go to **Zoho Cliq** > **Bots**.
 2. Create a new bot (e.g., `PRTG Alert Bot`).
-3. Note the **Bot ID** for later use.
 
 ---
 
 ### 2. Create an Incoming Webhook for the Bot
 1. Go to your bot's settings.
 2. Enable **Incoming Webhook**.
-3. Generate a **Webhook Token** (e.g., `abc123...`).
+3. Generate a **Webhook Token** (https://cliq.zoho.com/api/v2/bots/noczobotprtgdb/incoming?zapikey=**********).
 4. Copy the **Webhook URL** — this will be used in PRTG.
 
 ---
@@ -36,7 +35,7 @@ Flow:
    - **Content Type**: `application/x-www-form-urlencoded`
    - **Body**:
      ```
-     device=%device&status=%status&message=%message&datetime=%datetime&lastvalue=%lastvalue&sensor=%sensor
+     &device=%device&senseor=%sensor&status=%status&message=%message&datetime=%datetime&lastvalue=%lastvalue
      ```
 
 ---
